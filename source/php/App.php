@@ -50,7 +50,8 @@ class App implements \Municipio\HooksRegistrar\Hookable
             $this->bladeInstance,
             $this->getOptionFieldsHelper,
             $this->getPostsHelper,
-            $this->siteSwitcher
+            $this->siteSwitcher,
+            $this->wpService
         ));
     }
 

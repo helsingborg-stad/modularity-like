@@ -12,6 +12,7 @@ use Municipio\Helper\SiteSwitcher\SiteSwitcher;
 use Municipio\Helper\WpService;
 use Municipio\PostObject\PostObjectInterface;
 use Municipio\PostsList\ViewCallableProviders\GetExcerpt;
+use WpService\Contracts\GetThemeMod;
 
 class LikePostsEndpoint extends RestApiEndpoint {
     private const NAMESPACE = 'like/v1';
@@ -21,7 +22,8 @@ class LikePostsEndpoint extends RestApiEndpoint {
         private Blade $bladeInstance,
         private GetOptionFields $getOptionFieldsHelper,
         private GetPosts $getPostsHelper,
-        private SiteSwitcher $siteSwitcher
+        private SiteSwitcher $siteSwitcher,
+        private GetThemeMod $wpService
     ) {
     }
 
@@ -59,7 +61,7 @@ class LikePostsEndpoint extends RestApiEndpoint {
             $posts
         );
 
-        return (new HtmlTransformer($this->bladeInstance, $paramsConfig, $this->getOptionFieldsHelper))->transform($likedPosts);
+        return (new HtmlTransformer($this->bladeInstance, $paramsConfig, $this->getOptionFieldsHelper, $this->wpService))->transform($likedPosts);
     }
 
     private function createLikedPostFactory(): LikedPostFactory
