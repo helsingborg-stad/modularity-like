@@ -9,10 +9,10 @@ use PHPUnit\Framework\TestCase;
 
 class LikedPostTest extends TestCase
 {
-    #[TestDox('serializes to JSON with the id, blog id, post type, title, url, excerpt and image url of the liked post')]
+    #[TestDox('serializes to JSON with the id, blog id, post type, title, url, excerpt, image url and image alt text of the liked post')]
     public function testSerializesAllFields()
     {
-        $likedPost = new LikedPost(7, 2, 'page', 'Library', 'https://site.example/library/', 'Books for everyone', 'https://site.example/library.jpg');
+        $likedPost = new LikedPost(7, 2, 'page', 'Library', 'https://site.example/library/', 'Books for everyone', 'https://site.example/library.jpg', 'Library entrance');
 
         static::assertSame(
             [
@@ -23,16 +23,19 @@ class LikedPostTest extends TestCase
                 'url' => 'https://site.example/library/',
                 'excerpt' => 'Books for everyone',
                 'imageUrl' => 'https://site.example/library.jpg',
+                'imageAlt' => 'Library entrance',
             ],
             json_decode(json_encode($likedPost), true),
         );
     }
 
-    #[TestDox('serializes a liked post without an image with a null image url')]
+    #[TestDox('serializes a liked post without an image with a null image url and image alt text')]
     public function testSerializesMissingImageAsNull()
     {
-        $likedPost = new LikedPost(7, 2, 'page', 'Library', 'https://site.example/library/', '', null);
+        $likedPost = new LikedPost(7, 2, 'page', 'Library', 'https://site.example/library/', '', null, null);
+        $json = $likedPost->jsonSerialize();
 
-        static::assertNull(json_decode(json_encode($likedPost), true)['imageUrl']);
+        static::assertNull($json['imageUrl']);
+        static::assertNull($json['imageAlt']);
     }
 }

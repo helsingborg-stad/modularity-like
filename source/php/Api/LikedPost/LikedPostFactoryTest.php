@@ -43,10 +43,27 @@ class LikedPostFactoryTest extends TestCase
         static::assertSame('https://site.example/library-500x500.jpg', $this->createFactory()->create($post)->imageUrl);
     }
 
+    #[TestDox('gives the liked post the alt text of the 500x500 image of the post')]
+    public function testGivesLikedPostAltTextOfSquareImage()
+    {
+        $image = $this->createStub(ImageInterface::class);
+        $image->method('getAltText')->willReturn('Library entrance');
+
+        $post = $this->getPost(static fn(?int $width, ?int $height) => $width === 500 && $height === 500 ? $image : null);
+
+        static::assertSame('Library entrance', $this->createFactory()->create($post)->imageAlt);
+    }
+
     #[TestDox('gives the liked post no image url when the post has no image')]
     public function testGivesLikedPostNoImageUrlWithoutImage()
     {
         static::assertNull($this->createFactory()->create($this->getPost())->imageUrl);
+    }
+
+    #[TestDox('gives the liked post no image alt text when the post has no image')]
+    public function testGivesLikedPostNoImageAltWithoutImage()
+    {
+        static::assertNull($this->createFactory()->create($this->getPost())->imageAlt);
     }
 
     private function createFactory(): LikedPostFactory
