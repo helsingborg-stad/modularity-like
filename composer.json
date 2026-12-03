@@ -42,8 +42,8 @@
     },
     "require-dev": {
         "brain/monkey": "^2.6",
-        "codedungeon/phpunit-result-printer": "^0.31.0",
-        "phpunit/phpunit": "^9.5"
+        "phpunit/phpunit": "^11.5",
+        "helsingborg-stad/municipio": "^7.101.0"
     },
     "suggest": {
         "helsingborg-stad/municipio": "^6.0.0"
