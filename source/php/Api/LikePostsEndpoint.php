@@ -7,6 +7,11 @@ use WP_REST_Request;
 use WP_REST_Response;
 use ModularityLikePosts\Blade\Blade;
 use ModularityLikePosts\Helper\GetOptionFields;
+use ModularityLikePosts\Api\LikedPost\LikedPostFactory;
+use Municipio\Helper\SiteSwitcher\SiteSwitcher;
+use Municipio\Helper\WpService;
+use Municipio\PostObject\PostObjectInterface;
+use Municipio\PostsList\ViewCallableProviders\GetExcerpt;
 
 class LikePostsEndpoint extends RestApiEndpoint {
     private const NAMESPACE = 'like/v1';
@@ -15,7 +20,8 @@ class LikePostsEndpoint extends RestApiEndpoint {
     public function __construct(
         private Blade $bladeInstance,
         private GetOptionFields $getOptionFieldsHelper,
-        private GetPosts $getPostsHelper
+        private GetPosts $getPostsHelper,
+        private SiteSwitcher $siteSwitcher
     ) {
     }
 
@@ -46,9 +52,18 @@ class LikePostsEndpoint extends RestApiEndpoint {
             return new WP_REST_Response(null, 400);
         }
 
-        $posts = $this->getPostsHelper->getPosts($paramsConfig->getIds());
-        $posts = (new HtmlTransformer($this->bladeInstance, $paramsConfig, $this->getOptionFieldsHelper))->transform($posts);
+        $posts      = $this->getPostsHelper->getPosts($paramsConfig->getIds());
+        $factory    = $this->createLikedPostFactory();
+        $likedPosts = array_map(
+            fn(PostObjectInterface $post) => $this->siteSwitcher->runInSite($post->getBlogId(), static fn() => $factory->create($post)),
+            $posts
+        );
 
-        return $posts;
+        return (new HtmlTransformer($this->bladeInstance, $paramsConfig, $this->getOptionFieldsHelper))->transform($likedPosts);
+    }
+
+    private function createLikedPostFactory(): LikedPostFactory
+    {
+        return new LikedPostFactory(\Closure::fromCallable((new GetExcerpt(WpService::get()))->getCallable()));
     }
 }
