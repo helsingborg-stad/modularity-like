@@ -24,6 +24,8 @@ class LikedPostFactory
 
     public function create(PostObjectInterface $post): LikedPost
     {
+        $image = $post->getImage(self::IMAGE_SIZE, self::IMAGE_SIZE);
+
         return new LikedPost(
             $post->getId(),
             $post->getBlogId(),
@@ -31,7 +33,8 @@ class LikedPostFactory
             $post->getTitle(),
             $post->getPermalink(),
             ($this->getExcerpt)($post, self::EXCERPT_WORD_COUNT),
-            $post->getImage(self::IMAGE_SIZE, self::IMAGE_SIZE)?->getUrl(),
+            $image?->getUrl(),
+            $image?->getAltText(),
         );
     }
 }

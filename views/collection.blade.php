@@ -29,6 +29,7 @@
                 @slot('before')
                     @image([
                         'src' => $post->imageUrl ?? $emblem,
+                        'alt' => $post->imageAlt,
                         'classList' => ['u-width--100'],
                     ])
                     @endimage
