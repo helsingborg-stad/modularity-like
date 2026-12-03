@@ -2,7 +2,7 @@
     @foreach($posts as $post)
         @if(!empty($post))
             @collection__item([
-                'link' => $post->getPermalink(),
+                'link' => $post->url,
                 'classList' => ['like-posts__collection-item', 'c-collection__item--post', 'u-height--100'],
                 'attributeList' => ['data-observe-resizes' => ''],
                 'bordered' => true,
@@ -16,9 +16,9 @@
                         'size' => 'md',
                         'attributeList' => [
                             'data-like-icon' => '', 
-                            'data-post-type' => $post->getPostType(), 
-                            'data-post-id' => $post->getId(),
-                            'data-blog-id' => $post->getBlogId()
+                            'data-post-type' => $post->postType, 
+                            'data-post-id' => $post->id,
+                            'data-blog-id' => $post->blogId
                         ],
                         'filled' => true,
                     ])
@@ -27,7 +27,7 @@
             @endslot
             @slot('before')
                 @image([
-                    'src' => isset($post->images['thumbnail1:1']['src']) ? $post->images['thumbnail1:1']['src'] : $emblem,
+                    'src' => $post->imageUrl ?? $emblem,
                     'classList' => ['u-width--100'],
                 ])
                 @endimage
@@ -43,11 +43,11 @@
                         'variant' => 'h3',
                         'useHeadingsContext' => false,
                     ])
-                        {!! $post->getTitle() !!}
+                        {!! $post->title !!}
                     @endtypography
                 @endgroup
                 @typography([])
-                    {!! $post->excerptShorter !!}
+                    {!! $post->excerpt !!}
                 @endtypography
 
                 @endgroup

@@ -49,7 +49,8 @@ class App implements \Municipio\HooksRegistrar\Hookable
         RestApiEndpointsRegistry::add(new \ModularityLikePosts\Api\LikePostsEndpoint(
             $this->bladeInstance,
             $this->getOptionFieldsHelper,
-            $this->getPostsHelper
+            $this->getPostsHelper,
+            $this->siteSwitcher
         ));
     }
 
