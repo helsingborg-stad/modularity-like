@@ -6,7 +6,10 @@
     "scripts": {
         "test": "./vendor/bin/phpunit --testdox",
         "coverage": "XDEBUG_MODE=coverage ./vendor/bin/phpunit --testdox",
-        "minimal": "./vendor/bin/phpunit"
+        "minimal": "./vendor/bin/phpunit",
+        "lint": "vendor/bin/mago lint",
+        "fix": "vendor/bin/mago lint --format-after-fix --fix",
+        "format": "vendor/bin/mago fmt"
     },
     "authors": [
         {
@@ -43,14 +46,16 @@
     "require-dev": {
         "brain/monkey": "^2.6",
         "phpunit/phpunit": "^11.5",
-        "helsingborg-stad/municipio": "^7.101.0"
+        "helsingborg-stad/municipio": "^7.101.0",
+        "carthage-software/mago": "^1.0.0-rc.3"
     },
     "suggest": {
         "helsingborg-stad/municipio": "^6.0.0"
     },
     "config": {
         "allow-plugins": {
-            "composer/installers": true
+            "composer/installers": true,
+            "carthage-software/mago": true
         }
     }
 }
