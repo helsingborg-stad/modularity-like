@@ -25,13 +25,15 @@
                     @endicon
                 @endelement
             @endslot
-            @slot('before')
-                @image([
-                    'src' => $post->imageUrl ?? $emblem,
-                    'classList' => ['u-width--100'],
-                ])
-                @endimage
-            @endslot
+            @if($post->imageUrl ?? $emblem)
+                @slot('before')
+                    @image([
+                        'src' => $post->imageUrl ?? $emblem,
+                        'classList' => ['u-width--100'],
+                    ])
+                    @endimage
+                @endslot
+            @endif
                 @group([
                     'direction' => 'vertical'
                 ])
