@@ -74,35 +74,48 @@ class LikeIconCounter implements \Municipio\HooksRegistrar\Hookable {
     }
 
     /**
-     * Checks if the post has a liked posts module and updates the like counter page ID option.
-     * 
+     * Updates the like counter page ID option based on whether the saved post holds the liked posts module or block.
+     *
      * @param int $postId The ID of the post being saved.
-     * @param WP_Post $post The post object being saved.
+     * @param object|null $post The WP_Post being saved.
      */
     public function checkForLikedModule($postId, $post) {
-        $this->checkIfLikedPostsModuleExistsOnPage($postId);
-        $this->checkifLikedPostsBlockExistsOnPage($post);
-        $this->updateLikeCounterPageIdOption($postId);
+        $likedPostsPageIds = $this->getOptionFieldsHelper->getLikedPostsPageIds();
+        unset($likedPostsPageIds[$postId]);
+
+        if ($this->hasLikedPosts($postId, $post)) {
+            $likedPostsPageIds[$postId] = $postId;
+        }
+
+        $this->wpService->updateOption('liked_posts_page_ids', $likedPostsPageIds);
+    }
+
+    /**
+     * Checks if the page holds the liked posts module or the liked posts block.
+     *
+     * @param int $postId The ID of the post to check.
+     * @param object|null $post The WP_Post to check.
+     * @return bool True if the page holds liked posts, false otherwise.
+     */
+    private function hasLikedPosts($postId, null|object $post): bool
+    {
+        return $this->checkIfLikedPostsModuleExistsOnPage($postId)
+            || $this->checkIfLikedPostsBlockExistsOnPage($post);
     }
 
     /**
      * Checks if the liked posts block exists in the content of the given post.
      *
-     * @param WP_Post $post The post object to check.
-     * @return void
+     * @param object|null $post The WP_Post to check.
+     * @return bool True if the liked posts block exists, false otherwise.
      */
-    private function checkifLikedPostsBlockExistsOnPage(null|object $post)
+    private function checkIfLikedPostsBlockExistsOnPage(null|object $post): bool
     {
-        if(empty($post) || !property_exists($post, 'ID')) {
+        if ($post === null || !property_exists($post, 'post_content') || !is_string($post->post_content)) {
             return false;
         }
 
-        static $hasLikeModule = [];
-        if (!empty($post->post_content) && empty($hasLikeModule[$post->ID])) {
-            if (str_contains($post->post_content, 'wp:acf/liked-posts')) {
-                $hasLikeModule[$post->ID] = true;
-            }
-        }
+        return str_contains($post->post_content, 'wp:acf/liked-posts');
     }
 
     /**
@@ -143,28 +156,6 @@ class LikeIconCounter implements \Municipio\HooksRegistrar\Hookable {
 
         return $this->lookForLikedPostsModule(
             is_array($sidebarsArray) && !empty($sidebarsArray) ? $sidebarsArray : []
-        );
-    }
-
-    /**
-     * Updates the like counter page ID option based on the presence of a liked posts module.
-     * 
-     * @param int $postId The ID of the post being saved.
-     */
-    private function updateLikeCounterPageIdOption($postId)
-    {
-        $likedPostsPageIds = $this->getOptionFieldsHelper->getLikedPostsPageIds();
-        $hasLikeModule     = $this->checkIfLikedPostsModuleExistsOnPage($postId);
-
-        if ($hasLikeModule) {
-            $likedPostsPageIds[$postId] = $postId;
-        } else {
-            unset($likedPostsPageIds[$postId]);
-        }
-
-        $this->wpService->updateOption(
-            'liked_posts_page_ids', 
-            $likedPostsPageIds
         );
     }
 }
