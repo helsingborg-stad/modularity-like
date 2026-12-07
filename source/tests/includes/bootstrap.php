@@ -1,6 +1,7 @@
 <?php
 
 require dirname(__DIR__, 3) . '/vendor/autoload.php';
+require_once __DIR__ . '/contracts.php';
 
 if (!interface_exists(\Municipio\HooksRegistrar\Hookable::class)) {
     class_alias(TestHookable::class, \Municipio\HooksRegistrar\Hookable::class);

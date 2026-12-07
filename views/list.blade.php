@@ -2,7 +2,7 @@
     @foreach($posts as $post)
         @if(!empty($post))
             @collection__item([
-                'link' => $post->getPermalink(),
+                'link' => $post->url,
                 'displayIcon' => false,
                 'classList' => ['like-posts__list-item'],
             ])
@@ -11,13 +11,13 @@
                     'attributeList' => ['data-js-like-icon-wrapper' => ''],
                 ])
                     @icon([
-                        'icon' => $icon, 
+                        'icon' => $icon,
                         'size' => 'md',
                         'attributeList' => [
-                            'data-like-icon' => '', 
-                            'data-post-type' => $post->getPostType(), 
-                            'data-post-id' => $post->getId(),
-                            'data-blog-id' => $post->getBlogId()
+                            'data-like-icon' => '',
+                            'data-post-type' => $post->postType,
+                            'data-post-id' => $post->id,
+                            'data-blog-id' => $post->blogId
                         ],
                         'classList' => [
                             'like-posts__list-icon',
@@ -32,7 +32,7 @@
                     'variant' => 'h4',
                     'useHeadingsContext' => false,
                 ])
-                    {!! $post->getTitle() !!}
+                    {!! $post->title !!}
                 @endtypography
             @endcollection__item
         @endif

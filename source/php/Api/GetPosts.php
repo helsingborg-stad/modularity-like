@@ -112,10 +112,9 @@ class GetPosts {
                 continue;
             }
 
-            $preparedPost = \Municipio\Helper\Post::preparePostObject($post);
-            $preparedPost = new MirroredPostObject($preparedPost, $this->wpService, $blogId);
+            $postObject = \Municipio\Helper\Post::convertWpPostToPostObject($post);
 
-            $this->orderedPosts[$key] = $preparedPost;
+            $this->orderedPosts[$key] = new MirroredPostObject($postObject, $this->wpService, $blogId);
         }
     }
 

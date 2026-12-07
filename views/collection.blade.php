@@ -2,7 +2,7 @@
     @foreach($posts as $post)
         @if(!empty($post))
             @collection__item([
-                'link' => $post->getPermalink(),
+                'link' => $post->url,
                 'classList' => ['like-posts__collection-item', 'c-collection__item--post', 'u-height--100'],
                 'attributeList' => ['data-observe-resizes' => ''],
                 'bordered' => true,
@@ -12,26 +12,29 @@
                     'attributeList' => ['data-js-like-icon-wrapper' => ''],
                 ])
                     @icon([
-                        'icon' => $icon, 
+                        'icon' => $icon,
                         'size' => 'md',
                         'attributeList' => [
-                            'data-like-icon' => '', 
-                            'data-post-type' => $post->getPostType(), 
-                            'data-post-id' => $post->getId(),
-                            'data-blog-id' => $post->getBlogId()
+                            'data-like-icon' => '',
+                            'data-post-type' => $post->postType,
+                            'data-post-id' => $post->id,
+                            'data-blog-id' => $post->blogId
                         ],
                         'filled' => true,
                     ])
                     @endicon
                 @endelement
             @endslot
-            @slot('before')
-                @image([
-                    'src' => isset($post->images['thumbnail1:1']['src']) ? $post->images['thumbnail1:1']['src'] : $emblem,
-                    'classList' => ['u-width--100'],
-                ])
-                @endimage
-            @endslot
+            @if($post->imageUrl ?? $emblem)
+                @slot('before')
+                    @image([
+                        'src' => $post->imageUrl ?? $emblem,
+                        'alt' => $post->imageAlt,
+                        'classList' => ['u-width--100'],
+                    ])
+                    @endimage
+                @endslot
+            @endif
                 @group([
                     'direction' => 'vertical'
                 ])
@@ -43,11 +46,11 @@
                         'variant' => 'h3',
                         'useHeadingsContext' => false,
                     ])
-                        {!! $post->getTitle() !!}
+                        {!! $post->title !!}
                     @endtypography
                 @endgroup
                 @typography([])
-                    {!! $post->excerptShorter !!}
+                    {!! $post->excerpt !!}
                 @endtypography
 
                 @endgroup

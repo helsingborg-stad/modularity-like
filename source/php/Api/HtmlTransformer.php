@@ -6,12 +6,14 @@ use ModularityLikePosts\Api\ParamsConfigInterface;
 use ModularityLikePosts\Api\PostsTransformerInterface;
 use ModularityLikePosts\Blade\Blade;
 use ModularityLikePosts\Helper\GetOptionFields;
+use WpService\Contracts\GetThemeMod;
 
 class HtmlTransformer implements PostsTransformerInterface {
     public function __construct(
         private Blade $bladeInstance, 
         private ParamsConfigInterface $paramsConfig,
-        private GetOptionFields $getOptionFieldsHelper
+        private GetOptionFields $getOptionFieldsHelper,
+        private GetThemeMod $wpService
     )
     {}
 
@@ -28,14 +30,25 @@ class HtmlTransformer implements PostsTransformerInterface {
         }
 
         $icon = $this->getOptionFieldsHelper->getIcon();
-        $emblem = get_theme_mod('logotype_emblem') ?? null;
         $html = $this->bladeInstance->render(
             $this->paramsConfig->getAppearance(),
-            ['posts' => $posts, 'icon' => $icon, 'emblem' => $emblem],
+            ['posts' => $posts, 'icon' => $icon, 'emblem' => $this->getEmblem()],
             true,
             [MODULARITYLIKEPOSTS_VIEW_PATH]
         );
 
         return $html;
+    }
+
+    /**
+     * Get the url of the emblem of the site.
+     *
+     * @return string|null The emblem url, or null if the site has no emblem.
+     */
+    private function getEmblem(): ?string
+    {
+        $emblem = $this->wpService->getThemeMod('logotype_emblem');
+
+        return is_string($emblem) && $emblem !== '' ? $emblem : null;
     }
 }

@@ -32,7 +32,7 @@ class WpServiceCompatibilityTest extends TestCase
         $service = new WpServiceWithTypecastedReturns(new NativeWpService());
         $counter = new LikeIconCounter($fields, $service);
 
-        Functions\expect('get_post_meta')->twice()
+        Functions\expect('get_post_meta')->once()
             ->with(42, 'modularity-modules', false)->andReturn($metadata);
         Functions\expect('update_option')->once()
             ->with('liked_posts_page_ids', $expected, null)->andReturn(true);
