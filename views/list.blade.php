@@ -11,11 +11,11 @@
                     'attributeList' => ['data-js-like-icon-wrapper' => ''],
                 ])
                     @icon([
-                        'icon' => $icon, 
+                        'icon' => $icon,
                         'size' => 'md',
                         'attributeList' => [
-                            'data-like-icon' => '', 
-                            'data-post-type' => $post->postType, 
+                            'data-like-icon' => '',
+                            'data-post-type' => $post->postType,
                             'data-post-id' => $post->id,
                             'data-blog-id' => $post->blogId
                         ],

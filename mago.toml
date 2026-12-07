@@ -24,7 +24,7 @@ ambiguous-function-call = { enabled = false }
 literal-named-argument = { enabled = false }
 halstead = { effort-threshold = 7000 }
 
-# IMPORTANT! 
+# IMPORTANT!
 # Temporarily lower severity error to warning.
 # Remove when adressed
 
