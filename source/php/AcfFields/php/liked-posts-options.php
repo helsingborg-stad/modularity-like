@@ -1,9 +1,7 @@
 <?php 
 
-
-if (function_exists('acf_add_local_field_group')) {
-
-    acf_add_local_field_group(array(
+if (function_exists('acf_add_local_field_group')) {
+    acf_add_local_field_group(array(
     'key' => 'group_63ecfd0993f44',
     'title' => __('Like', 'modularity-like'),
     'fields' => array(
@@ -49,29 +47,33 @@ if (function_exists('acf_add_local_field_group')) {
             'ui' => 1,
         ),
         2 => array(
-            'key' => 'field_65d61a78fb60e',
+            'key' => 'field_6b1ac7abff157',
             'label' => __('Select "like" icon', 'modularity-like'),
-            'name' => 'like_icon',
+            'name' => 'select_like_icon',
             'aria-label' => '',
-            'type' => 'icon',
+            'type' => 'select',
             'instructions' => '',
             'required' => 0,
             'conditional_logic' => 0,
             'wrapper' => array(
-                'width' => '50',
+                'width' => '',
                 'class' => '',
                 'id' => '',
             ),
-            'choices' => array(),
-            'default_value' => 'favorite',
+            'choices' => array(
+                'toggleAriaPressedBookmark' => __('Bookmark', 'modularity-like'),
+                'toggleAriaPressedHeart' => __('Heart', 'modularity-like'),
+            ),
+            'default_value' => __('toggleAriaPressedHeart', 'modularity-like'),
             'return_format' => 'value',
             'multiple' => 0,
-            'allow_custom' => 0,
-            'search_placeholder' => '',
             'allow_null' => 0,
-            'ui' => 1,
+            'allow_in_bindings' => 0,
+            'ui' => 0,
             'ajax' => 0,
             'placeholder' => '',
+            'create_options' => 0,
+            'save_options' => 0,
         ),
         3 => array(
             'key' => 'field_65d757813d24a',
@@ -87,9 +89,12 @@ if (function_exists('acf_add_local_field_group')) {
                 'class' => '',
                 'id' => '',
             ),
-            'default_value' => '#e84666',
+            'default_value' => __('#e84666', 'modularity-like'),
             'enable_opacity' => 0,
             'return_format' => 'string',
+            'custom_palette_source' => '',
+            'palette_colors' => '',
+            'show_color_wheel' => true,
         ),
         4 => array(
             'key' => 'field_67596068510a6',
@@ -170,11 +175,8 @@ if (function_exists('acf_add_local_field_group')) {
     'active' => true,
     'description' => '',
     'show_in_rest' => 0,
-    'acfe_display_title' => 'Liked posts',
-    'acfe_autosync' => '',
-    'acfe_form' => 0,
-    'acfe_meta' => '',
-    'acfe_note' => '',
+    'display_title' => '',
+    'allow_ai_access' => false,
+    'ai_description' => '',
 ));
-
-}
+}

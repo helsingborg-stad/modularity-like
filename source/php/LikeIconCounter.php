@@ -60,7 +60,6 @@ class LikeIconCounter implements \Municipio\HooksRegistrar\Hookable {
             $menuItem['icon'] = [
                 'icon' => $this->getOptionFieldsHelper->getIcon(),
                 'size' => 'md',
-                'filled' => true,
                 'attributeList' => [
                     'data-js-like-icon-counter' => '',
                 ],

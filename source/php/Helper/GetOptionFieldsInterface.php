@@ -14,9 +14,9 @@ interface GetOptionFieldsInterface
   /**
    * Get the like icon from the options.
    *
-   * @return string The name of the like icon.
+   * @return string The name of the like icon: toggleAriaPressedHeart (default) or toggleAriaPressedBookmark.
    */
-  public function getIcon();
+  public function getIcon(): string;
 
   /**
    * Get the post types that can be liked from the options.
