@@ -44,29 +44,33 @@
             "ui": 1
         },
         {
-            "key": "field_65d61a78fb60e",
+            "key": "field_6b1ac7abff157",
             "label": "Select \"like\" icon",
-            "name": "like_icon",
+            "name": "select_like_icon",
             "aria-label": "",
-            "type": "icon",
+            "type": "select",
             "instructions": "",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
-                "width": "50",
+                "width": "",
                 "class": "",
                 "id": ""
             },
-            "choices": {},
-            "default_value": "favorite",
+            "choices": {
+                "toggleAriaPressedBookmark": "Bookmark",
+                "toggleAriaPressedHeart": "Heart"
+            },
+            "default_value": "toggleAriaPressedHeart",
             "return_format": "value",
             "multiple": 0,
-            "allow_custom": 0,
-            "search_placeholder": "",
             "allow_null": 0,
-            "ui": 1,
+            "allow_in_bindings": 0,
+            "ui": 0,
             "ajax": 0,
-            "placeholder": ""
+            "placeholder": "",
+            "create_options": 0,
+            "save_options": 0
         },
         {
             "key": "field_65d757813d24a",
@@ -84,7 +88,10 @@
             },
             "default_value": "#e84666",
             "enable_opacity": 0,
-            "return_format": "string"
+            "return_format": "string",
+            "custom_palette_source": "",
+            "palette_colors": "",
+            "show_color_wheel": true
         },
         {
             "key": "field_67596068510a6",
@@ -165,10 +172,8 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "acfe_display_title": "Liked posts",
-    "acfe_autosync": "",
-    "acfe_form": 0,
-    "acfe_meta": "",
-    "acfe_note": ""
+    "display_title": "",
+    "allow_ai_access": false,
+    "ai_description": ""
 }]
-
+

@@ -1,12 +1,13 @@
 import StorageInterface from "../storage/storageInterface";
 import LikeInstancesStorage from "../storage/likeInstancesStorage";
 
-const likedIconClass: string = 'material-symbols--filled';
 const tooltipAttribute: string = 'data-tooltip';
+const pressedAttribute: string = 'aria-pressed';
 
 export default class Like {
     private hasTooltip: boolean;
     private key: string;
+    private pressable: Element;
     constructor(
         private likeStorage: StorageInterface,
         private likeInstancesStorage: LikeInstancesStorage,
@@ -19,6 +20,7 @@ export default class Like {
         private blogId: string
     ) {
         this.key = `${this.blogId}-${this.postId}`;
+        this.pressable = this.wrapper ?? this.button;
         this.hasTooltip = Boolean(this.wrapper && (!!this.tooltipLike || !!this.tooltipUnlike));
         this.updateLikedStatus();
         this.setTooltip();
@@ -26,16 +28,34 @@ export default class Like {
     }
 
     /**
-     * Sets the event listener for the like button.
+     * Sets the click and keyboard listeners for the like button.
      */
     private setListener() {
-        this.button.addEventListener('click', (e) => {
+        this.pressable.addEventListener('click', (e) => {
             e.preventDefault();
             e.stopPropagation();
-            this.likeStorage.set(this.postId, this.postType, this.blogId);
-            this.toggleLiked();
-            window.dispatchEvent(this.likedPostsUpdatedEvent());
+            this.like();
         });
+
+        this.pressable.addEventListener('keydown', (e) => {
+            const key = (e as KeyboardEvent).key;
+            if (key !== 'Enter' && key !== ' ') {
+                return;
+            }
+
+            e.preventDefault();
+            e.stopPropagation();
+            this.like();
+        });
+    }
+
+    /**
+     * Stores the like and updates every like button for the post.
+     */
+    private like() {
+        this.likeStorage.set(this.postId, this.postType, this.blogId);
+        this.toggleLiked();
+        window.dispatchEvent(this.likedPostsUpdatedEvent());
     }
 
     /**
@@ -74,15 +94,15 @@ export default class Like {
 	}
 
     /**
-     * Updates the state of the like button (liked/not liked).
+     * Updates the state of the like button (liked/not liked) through aria-pressed,
+     * which the toggleAriaPressed icons use to show its filled state.
+     * The styleguide's AriaPressedToggler also flips aria-pressed on click,
+     * so the value is set again after all click listeners have run.
      */
     public updateLikedStatus() {
-        const isLiked = this.likeStorage.get()[this.key];
-        if (isLiked) {
-            this.button.classList.add(likedIconClass);
-        } else {
-            this.button.classList.remove(likedIconClass);
-        }
+        const isLiked = String(Boolean(this.likeStorage.get()[this.key]));
+        this.pressable.setAttribute(pressedAttribute, isLiked);
+        window.setTimeout(() => this.pressable.setAttribute(pressedAttribute, isLiked), 0);
     }
 
     /**

@@ -6,6 +6,8 @@ use AcfService\AcfService;
 
 class GetOptionFields implements GetOptionFieldsInterface
 {
+    private const ICONS = ['toggleAriaPressedHeart', 'toggleAriaPressedBookmark'];
+
     public function __construct(private AcfService $acfService)
     {
     }
@@ -21,9 +23,11 @@ class GetOptionFields implements GetOptionFieldsInterface
     /**
      * @inheritdoc
      */
-    public function getIcon() 
+    public function getIcon(): string
     {
-        return $this->staticFieldGetter('like_icon', 'favorite');
+        $icon = $this->staticFieldGetter('select_like_icon', self::ICONS[0]);
+
+        return in_array($icon, self::ICONS, true) ? $icon : self::ICONS[0];
     }
 
     /**

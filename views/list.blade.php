@@ -8,7 +8,12 @@
             ])
             @slot('before')
                 @element([
-                    'attributeList' => ['data-js-like-icon-wrapper' => ''],
+                    'attributeList' => [
+                        'data-js-like-icon-wrapper' => '',
+                        'role' => 'button',
+                        'aria-pressed' => 'false',
+                        'tabindex' => '0',
+                    ],
                 ])
                     @icon([
                         'icon' => $icon,
@@ -21,8 +26,7 @@
                         ],
                         'classList' => [
                             'like-posts__list-icon',
-                        ],
-                        'filled' => true,
+                        ]
                     ])
                     @endicon
                 @endelement

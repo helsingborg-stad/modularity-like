@@ -140,12 +140,14 @@ class App implements \Municipio\HooksRegistrar\Hookable
             $callToActionArray['floating'] = [
                 'wrapper' => [
                     'attributeList' => [
-                        'data-js-like-icon-wrapper' => ''
+                        'data-js-like-icon-wrapper' => '',
+                        'role' => 'button',
+                        'aria-pressed' => 'false',
+                        'tabindex' => '0',
                     ],
                 ],
                 'icon' => [
-                    'icon' => $this->getOptionFieldsHelper->getIcon(), 
-                    'filled' => false,
+                    'icon' => $this->getOptionFieldsHelper->getIcon(),
                     'size' => 'md',
                     'attributeList' => [
                         'data-like-icon' => '', 

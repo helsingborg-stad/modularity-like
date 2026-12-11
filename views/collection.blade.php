@@ -9,7 +9,12 @@
             ])
             @slot('floating')
                 @element([
-                    'attributeList' => ['data-js-like-icon-wrapper' => ''],
+                    'attributeList' => [
+                        'data-js-like-icon-wrapper' => '',
+                        'role' => 'button',
+                        'aria-pressed' => 'false',
+                        'tabindex' => '0',
+                    ],
                 ])
                     @icon([
                         'icon' => $icon,
@@ -19,8 +24,7 @@
                             'data-post-type' => $post->postType,
                             'data-post-id' => $post->id,
                             'data-blog-id' => $post->blogId
-                        ],
-                        'filled' => true,
+                        ]
                     ])
                     @endicon
                 @endelement
